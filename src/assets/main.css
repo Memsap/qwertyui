@@ -1,0 +1,71 @@
+@import './base.css';
+
+/* ---------------------------------------
+   Base layout (unchanged default look)
+--------------------------------------- */
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-weight: normal;
+}
+
+/* Links */
+a,
+.green {
+  text-decoration: none;
+  color: hsla(160, 100%, 37%, 1);
+  transition: 0.4s;
+  padding: 3px;
+}
+
+@media (hover: hover) {
+  a:hover {
+    background-color: hsla(160, 100%, 37%, 0.2);
+  }
+}
+
+/* Desktop grid (original behavior) */
+@media (min-width: 1024px) {
+  body {
+    display: flex;
+    place-items: center;
+  }
+
+  #app {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 0 2rem;
+  }
+}
+
+/* ---------------------------------------
+   Edge-to-edge flex mode (edge → flex)
+   Add/remove 'edge-flex' on <html>/<body>
+   e.g., router meta toggles it.
+--------------------------------------- */
+.edge-flex #app {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: block;         /* override desktop grid */
+}
+
+/* Make common container blocks full width too (if you use .container) */
+.edge-flex .container {
+  width: 100%;
+  max-width: none;
+  margin: 0;              /* remove centered margins */
+  padding-inline: 0;      /* remove side padding */
+}
+
+/* When edge-flex is on, don't center the whole page vertically on desktop */
+@media (min-width: 1024px) {
+  .edge-flex body {
+    display: block;
+    place-items: normal;
+  }
+  .edge-flex #app {
+    padding: 0;           /* ensure true edge-to-edge */
+  }
+}
